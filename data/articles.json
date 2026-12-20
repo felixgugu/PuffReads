@@ -147,6 +147,22 @@
         "開源"
       ],
       "path": "articles/2026-12-20-fastsh-windows-agent.html"
+    },
+    {
+      "title": "用 Muse 做節點式分鏡工具，鎖住角色一致性",
+      "author": "松霖",
+      "author_handle": "lynn365037",
+      "source_url": "https://www.threads.com/@lynn365037/post/DhHgZaxj3kx",
+      "original_date": "2026-12-18",
+      "created_date": "2026-12-20",
+      "summary": "松霖請 Muse 寫了一個節點式分鏡工具：風格、角色三視圖、角色鎖定、提示詞、鏡頭、場景六張卡連到 GENERATE，一次生四版分鏡。拿《耶穌的故事》泥土動畫實測，鎖死臉、長髮、鬍鬚與服裝，每鏡只換動作，人物不再跑掉。",
+      "tags": [
+        "Threads",
+        "Muse",
+        "AI動畫",
+        "分鏡"
+      ],
+      "path": "articles/2026-12-20-node-storyboard-muse.html"
     }
   ],
   "site": "PuffReads"
