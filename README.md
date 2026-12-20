@@ -9,3 +9,5 @@
 - 頁面由 [answer-me-with-html](https://github.com/QingYunA/answer-me-with-html) 產生。
 
 網站：https://felixgugu.github.io/PuffReads/
+
+- 發布方式：在聊天室貼上 Threads／Facebook／YouTube 連結，Muse 整理後直接發布。
