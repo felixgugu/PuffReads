@@ -74,7 +74,8 @@
       <span id="count"></span>
     </div>
     <div class="row" id="sources" aria-label="來源篩選"></div>
-    <div class="row" id="tagbar" aria-label="標籤篩選"></div>
+    <div class="row" id="tagtoggle"></div>
+    <div class="row" id="tagbar" aria-label="標籤篩選" hidden></div>
   </div>
 
   <main id="list" aria-live="polite"></main>
@@ -91,6 +92,8 @@ const countEl = document.getElementById('count');
 const searchEl = document.getElementById('search');
 const sourcesEl = document.getElementById('sources');
 const tagbarEl = document.getElementById('tagbar');
+const tagtoggleEl = document.getElementById('tagtoggle');
+let tagsOpen = localStorage.getItem('puffreads-tags-open') === '1';
 let articles = [];
 let activeSource = '全部';
 let activeTag = '';
@@ -124,6 +127,10 @@ function renderBars(){
   const tagCounts = {};
   articles.forEach(a => (a.tags||[]).forEach(t => { if (!['Threads','Facebook','YouTube','GitHub'].includes(t)) tagCounts[t]=(tagCounts[t]||0)+1; }));
   const tags = Object.entries(tagCounts).sort((x,y)=>y[1]-x[1]).map(([t])=>t);
+  tagtoggleEl.innerHTML = tags.length ?
+    `<button class="chip" id="tagbtn" aria-expanded="${tagsOpen}">標籤篩選 ${tagsOpen ? '▾' : '▸'}<span class="n">${tags.length}</span></button>` +
+    (activeTag ? `<button class="chip on" data-tag="${esc(activeTag)}">#${esc(activeTag)} ✕</button>` : '') : '';
+  tagbarEl.hidden = !tagsOpen;
   tagbarEl.innerHTML = tags.length ? tags.map(t =>
     `<button class="chip${t===activeTag?' on':''}" data-tag="${esc(t)}">#${esc(t)}<span class="n">${tagCounts[t]}</span></button>`
   ).join('') : '';
@@ -170,10 +177,20 @@ sourcesEl.addEventListener('click', e => {
   if (srcBtn){ activeSource = srcBtn.dataset.source; refresh(); }
   if (viewBtn){ view = viewBtn.dataset.view; localStorage.setItem('puffreads-view', view); refresh(); }
 });
+tagtoggleEl.addEventListener('click', e => {
+  if (e.target.closest('#tagbtn')){
+    tagsOpen = !tagsOpen;
+    localStorage.setItem('puffreads-tags-open', tagsOpen ? '1' : '0');
+    refresh(); return;
+  }
+  const b = e.target.closest('[data-tag]');
+  if (b){ activeTag = ''; refresh(); }
+});
 tagbarEl.addEventListener('click', e => {
   const b = e.target.closest('[data-tag]');
   if (!b) return;
   activeTag = activeTag===b.dataset.tag ? '' : b.dataset.tag;
+  if (window.innerWidth < 640){ tagsOpen = false; localStorage.setItem('puffreads-tags-open','0'); }
   refresh();
 });
 listEl.addEventListener('click', e => {
