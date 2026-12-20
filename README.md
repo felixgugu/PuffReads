@@ -1,6 +1,6 @@
 # PuffReads｜泡芙精讀
 
-把 Threads 好文章整理成好讀的一頁 HTML。
+把 Threads、Facebook 好文章與 YouTube 好影片整理成好讀的一頁 HTML。
 
 - 首頁 `index.html` 是文章目錄與摘要，依建頁日期由新到舊排列，可搜尋。
 - 每篇文章在 `articles/` 下一頁，頁首標示原作者、出處連結、原文日期與建頁日期。

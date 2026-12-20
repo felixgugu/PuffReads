@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PuffReads｜泡芙精讀</title>
-<meta name="description" content="把 Threads 好文章整理成好讀的一頁 HTML，標示原作者與出處。">
+<meta name="description" content="把 Threads、Facebook 好文章與 YouTube 好影片整理成好讀的一頁 HTML，標示原作者與出處。">
 <style>
   :root{
     --bg:#f7f3ea; --card:#fffdf7; --ink:#2b2620; --muted:#7a6f5f;
@@ -48,7 +48,7 @@
 <div class="wrap">
   <header>
     <h1><span class="puff">Puff</span>Reads｜泡芙精讀</h1>
-    <p class="tagline">把 Threads 好文章整理成好讀的一頁。摘要與重點在這裡，原文永遠連回原作者。</p>
+    <p class="tagline">把 Threads、Facebook 好文章與 YouTube 好影片整理成好讀的一頁。摘要與重點在這裡，原文永遠連回原作者。</p>
   </header>
 
   <div class="toolbar">
@@ -82,7 +82,7 @@ function render(){
       .join(' ').toLowerCase().includes(q));
   countEl.textContent = articles.length ? `共 ${articles.length} 篇` : '';
   if (!articles.length){
-    listEl.innerHTML = '<div class="empty">還沒有文章。<br>在聊天室貼上第一篇 Threads 連結，這裡就會出現第一張卡片。</div>';
+    listEl.innerHTML = '<div class="empty">還沒有文章。<br>在聊天室貼上第一篇連結，這裡就會出現第一張卡片。</div>';
     return;
   }
   if (!shown.length){
