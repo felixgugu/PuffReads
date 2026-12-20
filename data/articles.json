@@ -163,6 +163,23 @@
         "分鏡"
       ],
       "path": "articles/2026-12-20-node-storyboard-muse.html"
+    },
+    {
+      "title": "近半數銀行團隊，把 AI 寫的 bug 送上正式環境",
+      "author": "DavidKo Learning Journey",
+      "author_handle": "Facebook・DavidKo Learning Journey",
+      "source_url": "https://www.facebook.com/DavidLearningJourney/posts/pfbid02W1qNJQzjM5hD5SuxPv6RDJ3kMRvR9zGCnfeWnDznY1DiTZWXoBFjBsaMbrQUjruhl",
+      "original_date": "2026-12-16",
+      "created_date": "2026-12-20",
+      "summary": "SmartBear 銀行業調查：55% 團隊因測試跟不上 AI 開發出過品質問題，46% 上線過事後在正式環境失敗的 AI 程式碼，三分之一明知風險變高仍放行。87% 認為自主測試能幫忙，真正在跑的只有 42%。附給台灣團隊的三個提醒。",
+      "tags": [
+        "Facebook",
+        "AI測試",
+        "軟體品質",
+        "銀行業",
+        "自主測試"
+      ],
+      "path": "articles/2026-12-20-banking-ai-testing-gap.html"
     }
   ],
   "site": "PuffReads"
