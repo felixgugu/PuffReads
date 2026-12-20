@@ -180,6 +180,23 @@
         "自主測試"
       ],
       "path": "articles/2026-12-20-banking-ai-testing-gap.html"
+    },
+    {
+      "title": "HexStrike AI：讓 AI Agent 自己跑滲透測試",
+      "author": "Otto Scope",
+      "author_handle": "otto.scope",
+      "source_url": "https://www.threads.com/@otto.scope/post/DhKiDbvG1tk",
+      "original_date": "2026-12-20",
+      "created_date": "2026-12-20",
+      "summary": "HexStrike AI 是 MCP server，讓 Claude、GPT 等 AI Agent 直接驅動 150 多種資安工具，內建 12 個以上自主 Agent 自動掃描，涵蓋 Web、API 與 CVE 情資。把手動下指令的循環自動化，適合 Bug Bounty 與資安研究，但只能在授權範圍內測試。",
+      "tags": [
+        "Threads",
+        "資安",
+        "MCP",
+        "AI Agent",
+        "滲透測試"
+      ],
+      "path": "articles/2026-12-20-hexstrike-ai-mcp.html"
     }
   ],
   "site": "PuffReads"
