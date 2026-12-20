@@ -19,14 +19,24 @@
        font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
        line-height:1.7}
   .wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}
-  header{margin-bottom:28px}
+  header{margin-bottom:20px}
   h1{font-size:2.2rem;margin:0 0 6px;letter-spacing:.02em}
   h1 .puff{color:var(--accent)}
   .tagline{color:var(--muted);margin:0}
-  .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 8px}
-  #search{flex:1;min-width:220px;padding:10px 14px;border:1px solid var(--line);
+  .toolbar{position:sticky;top:0;z-index:10;background:var(--bg);
+           padding:14px 0 10px;border-bottom:1px solid var(--line)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .row + .row{margin-top:10px}
+  #search{flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--line);
           border-radius:10px;background:var(--card);color:var(--ink);font-size:1rem}
-  #count{color:var(--muted);align-self:center;font-size:.92rem}
+  #count{color:var(--muted);font-size:.92rem;white-space:nowrap}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);
+        border-radius:999px;padding:4px 14px;font-size:.92rem;cursor:pointer;
+        font-family:inherit}
+  .chip:hover{border-color:var(--accent)}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip .n{opacity:.75;font-size:.85em;margin-left:4px}
+  .viewtoggle{margin-left:auto;display:flex;gap:6px}
   .card{display:block;background:var(--card);border:1px solid var(--line);
         border-radius:14px;padding:20px 22px;margin:16px 0;text-decoration:none;color:inherit;
         transition:border-color .15s, transform .15s}
@@ -34,12 +44,19 @@
   .card h2{margin:0 0 6px;font-size:1.25rem;line-height:1.45}
   .meta{color:var(--muted);font-size:.9rem;margin-bottom:8px}
   .meta .author{color:var(--accent);font-weight:600}
+  .meta .src{border:1px solid var(--line);border-radius:6px;padding:0 6px;
+             font-size:.82rem;margin-right:6px}
   .summary{margin:0;color:var(--ink)}
   .tags{margin-top:10px}
   .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);
-       border-radius:999px;padding:1px 10px;font-size:.82rem;margin-right:6px}
+       border-radius:999px;padding:1px 10px;font-size:.82rem;margin-right:6px;cursor:pointer}
+  .tag:hover{outline:1px solid var(--accent)}
+  .compact .card{padding:10px 16px;margin:8px 0;border-radius:10px}
+  .compact .card h2{font-size:1.02rem;margin:0;display:inline}
+  .compact .summary,.compact .tags{display:none}
+  .compact .meta{display:inline;margin:0 0 0 10px;font-size:.85rem}
   .empty{border:1px dashed var(--line);border-radius:14px;padding:36px 22px;
-         text-align:center;color:var(--muted);background:var(--card)}
+         text-align:center;color:var(--muted);background:var(--card);margin-top:16px}
   footer{margin-top:44px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:16px}
   footer a{color:var(--accent)}
 </style>
@@ -52,8 +69,12 @@
   </header>
 
   <div class="toolbar">
-    <input id="search" type="search" placeholder="搜尋標題、作者或摘要…" aria-label="搜尋文章">
-    <span id="count"></span>
+    <div class="row">
+      <input id="search" type="search" placeholder="搜尋標題、作者、摘要或標籤…" aria-label="搜尋文章">
+      <span id="count"></span>
+    </div>
+    <div class="row" id="sources" aria-label="來源篩選"></div>
+    <div class="row" id="tagbar" aria-label="標籤篩選"></div>
   </div>
 
   <main id="list" aria-live="polite"></main>
@@ -68,40 +89,101 @@
 const listEl = document.getElementById('list');
 const countEl = document.getElementById('count');
 const searchEl = document.getElementById('search');
+const sourcesEl = document.getElementById('sources');
+const tagbarEl = document.getElementById('tagbar');
 let articles = [];
+let activeSource = '全部';
+let activeTag = '';
+let view = localStorage.getItem('puffreads-view') || 'card';
 
 function esc(s){
   return String(s ?? '').replace(/[&<>"']/g, c =>
     ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+function sourceOf(a){
+  const u = String(a.source_url || '');
+  if (u.includes('threads.')) return 'Threads';
+  if (u.includes('facebook.')) return 'Facebook';
+  if (u.includes('youtube.') || u.includes('youtu.be')) return 'YouTube';
+  return '其他';
+}
+
+function renderBars(){
+  const counts = {};
+  articles.forEach(a => { const s = sourceOf(a); counts[s] = (counts[s]||0)+1; });
+  const sources = ['全部', ...Object.keys(counts)];
+  sourcesEl.innerHTML = sources.map(s =>
+    `<button class="chip${s===activeSource?' on':''}" data-source="${esc(s)}">${esc(s)}<span class="n">${s==='全部'?articles.length:counts[s]}</span></button>`
+  ).join('') +
+  `<span class="viewtoggle">
+     <button class="chip${view==='card'?' on':''}" data-view="card">卡片</button>
+     <button class="chip${view==='compact'?' on':''}" data-view="compact">列表</button>
+   </span>`;
+
+  const tagCounts = {};
+  articles.forEach(a => (a.tags||[]).forEach(t => tagCounts[t]=(tagCounts[t]||0)+1));
+  const tags = Object.entries(tagCounts).sort((x,y)=>y[1]-x[1]).map(([t])=>t);
+  tagbarEl.innerHTML = tags.length ? tags.map(t =>
+    `<button class="chip${t===activeTag?' on':''}" data-tag="${esc(t)}">#${esc(t)}<span class="n">${tagCounts[t]}</span></button>`
+  ).join('') : '';
+}
 
 function render(){
   const q = searchEl.value.trim().toLowerCase();
   const shown = articles.filter(a =>
-    !q || [a.title, a.author, a.author_handle, a.summary, (a.tags||[]).join(' ')]
-      .join(' ').toLowerCase().includes(q));
-  countEl.textContent = articles.length ? `共 ${articles.length} 篇` : '';
+    (activeSource==='全部' || sourceOf(a)===activeSource) &&
+    (!activeTag || (a.tags||[]).includes(activeTag)) &&
+    (!q || [a.title, a.author, a.author_handle, a.summary, (a.tags||[]).join(' ')]
+      .join(' ').toLowerCase().includes(q)));
+  countEl.textContent = articles.length
+    ? (shown.length===articles.length ? `共 ${articles.length} 篇` : `符合 ${shown.length} / ${articles.length} 篇`)
+    : '';
+  listEl.className = view==='compact' ? 'compact' : '';
   if (!articles.length){
     listEl.innerHTML = '<div class="empty">還沒有文章。<br>在聊天室貼上第一篇連結，這裡就會出現第一張卡片。</div>';
     return;
   }
   if (!shown.length){
-    listEl.innerHTML = '<div class="empty">沒有符合搜尋的文章。</div>';
+    listEl.innerHTML = '<div class="empty">沒有符合條件的文章。換個關鍵字，或清除篩選試試。</div>';
     return;
   }
   listEl.innerHTML = shown.map(a => `
-    <a class="card" href="${esc(a.path)}">
+    <a class="card" href="${esc(a.path)}" target="_blank" rel="noopener">
       <h2>${esc(a.title)}</h2>
       <div class="meta">
-        <span class="author">${esc(a.author)}${a.author_handle ? '（@' + esc(a.author_handle) + '）' : ''}</span>
+        <span class="src">${esc(sourceOf(a))}</span><span class="author">${esc(a.author)}${a.author_handle ? '（@' + esc(a.author_handle) + '）' : ''}</span>
         ・原文 ${esc(a.original_date || '日期不詳')}
         ・建頁 ${esc(a.created_date)}
       </div>
       <p class="summary">${esc(a.summary)}</p>
       ${(a.tags && a.tags.length) ? '<div class="tags">' +
-        a.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('') + '</div>' : ''}
+        a.tags.map(t => `<span class="tag" data-tag="${esc(t)}">#${esc(t)}</span>`).join('') + '</div>' : ''}
     </a>`).join('');
 }
+
+function refresh(){ renderBars(); render(); }
+
+sourcesEl.addEventListener('click', e => {
+  const srcBtn = e.target.closest('[data-source]');
+  const viewBtn = e.target.closest('[data-view]');
+  if (srcBtn){ activeSource = srcBtn.dataset.source; refresh(); }
+  if (viewBtn){ view = viewBtn.dataset.view; localStorage.setItem('puffreads-view', view); refresh(); }
+});
+tagbarEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-tag]');
+  if (!b) return;
+  activeTag = activeTag===b.dataset.tag ? '' : b.dataset.tag;
+  refresh();
+});
+listEl.addEventListener('click', e => {
+  const t = e.target.closest('.tag[data-tag]');
+  if (!t) return;
+  e.preventDefault();
+  activeTag = activeTag===t.dataset.tag ? '' : t.dataset.tag;
+  refresh();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+searchEl.addEventListener('input', render);
 
 fetch('data/articles.json', {cache:'no-cache'})
   .then(r => r.json())
@@ -110,13 +192,11 @@ fetch('data/articles.json', {cache:'no-cache'})
       .map((a,i) => [a,i])
       .sort((x,y) => String(y[0].created_date).localeCompare(String(x[0].created_date)) || y[1]-x[1])
       .map(pair => pair[0]);
-    render();
+    refresh();
   })
   .catch(() => {
     listEl.innerHTML = '<div class="empty">文章目錄載入失敗，請稍後重新整理。</div>';
   });
-
-searchEl.addEventListener('input', render);
 </script>
 </body>
 </html>
