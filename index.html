@@ -111,7 +111,7 @@ function sourceOf(a){
 function renderBars(){
   const counts = {};
   articles.forEach(a => { const s = sourceOf(a); counts[s] = (counts[s]||0)+1; });
-  const sources = ['全部', ...Object.keys(counts)];
+  const sources = ['全部', ...['Threads','Facebook','YouTube','其他'].filter(s => counts[s])];
   sourcesEl.innerHTML = sources.map(s =>
     `<button class="chip${s===activeSource?' on':''}" data-source="${esc(s)}">${esc(s)}<span class="n">${s==='全部'?articles.length:counts[s]}</span></button>`
   ).join('') +
@@ -121,7 +121,7 @@ function renderBars(){
    </span>`;
 
   const tagCounts = {};
-  articles.forEach(a => (a.tags||[]).forEach(t => tagCounts[t]=(tagCounts[t]||0)+1));
+  articles.forEach(a => (a.tags||[]).forEach(t => { if (!['Threads','Facebook','YouTube'].includes(t)) tagCounts[t]=(tagCounts[t]||0)+1; }));
   const tags = Object.entries(tagCounts).sort((x,y)=>y[1]-x[1]).map(([t])=>t);
   tagbarEl.innerHTML = tags.length ? tags.map(t =>
     `<button class="chip${t===activeTag?' on':''}" data-tag="${esc(t)}">#${esc(t)}<span class="n">${tagCounts[t]}</span></button>`
@@ -151,13 +151,13 @@ function render(){
     <a class="card" href="${esc(a.path)}" target="_blank" rel="noopener">
       <h2>${esc(a.title)}</h2>
       <div class="meta">
-        <span class="src">${esc(sourceOf(a))}</span><span class="author">${esc(a.author)}${a.author_handle ? '（@' + esc(a.author_handle) + '）' : ''}</span>
+        <span class="src">${esc(sourceOf(a))}</span><span class="author">${esc(a.author)}${a.author_handle && a.author_handle !== sourceOf(a) ? '（' + (sourceOf(a)==='Threads' ? '@' : '') + esc(a.author_handle) + '）' : ''}</span>
         ・原文 ${esc(a.original_date || '日期不詳')}
         ・建頁 ${esc(a.created_date)}
       </div>
       <p class="summary">${esc(a.summary)}</p>
       ${(a.tags && a.tags.length) ? '<div class="tags">' +
-        a.tags.map(t => `<span class="tag" data-tag="${esc(t)}">#${esc(t)}</span>`).join('') + '</div>' : ''}
+        a.tags.filter(t => !['Threads','Facebook','YouTube'].includes(t)).map(t => `<span class="tag" data-tag="${esc(t)}">#${esc(t)}</span>`).join('') + '</div>' : ''}
     </a>`).join('');
 }
 
