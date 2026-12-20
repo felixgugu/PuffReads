@@ -112,6 +112,23 @@
         "MCP"
       ],
       "path": "articles/2026-12-20-muselink.html"
+    },
+    {
+      "title": "別再叫 AI「幫我寫測試」：Claude Code × Playwright 指南",
+      "author": "敏捷三叔公",
+      "author_handle": "kojenchieh",
+      "source_url": "https://www.threads.com/@kojenchieh/post/DhJreHkEsJJ",
+      "original_date": "2026-12-19",
+      "created_date": "2026-12-20",
+      "summary": "AI 寫的自動化測試不穩，多半是團隊缺規範與驗收。六個重點：AI 探索撰寫、Playwright 執行；種子測試與計畫先審；CLAUDE.md 定規範；重跑五次驗穩定；CI 不靠模型；從單一流程擴大。附延伸原文的完整作法整理。",
+      "tags": [
+        "Threads",
+        "Claude Code",
+        "Playwright",
+        "自動化測試",
+        "AI Agent"
+      ],
+      "path": "articles/2026-12-20-claude-code-playwright-tests.html"
     }
   ],
   "site": "PuffReads"
