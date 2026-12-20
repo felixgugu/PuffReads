@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PuffReads｜泡芙精讀</title>
+<meta name="description" content="把 Threads 好文章整理成好讀的一頁 HTML，標示原作者與出處。">
+<style>
+  :root{
+    --bg:#f7f3ea; --card:#fffdf7; --ink:#2b2620; --muted:#7a6f5f;
+    --line:#e5dcc9; --accent:#b4552d; --accent-soft:#f3e2d5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#1d1a16; --card:#29241e; --ink:#efe8da; --muted:#b3a68f;
+           --line:#423a2f; --accent:#e08a5f; --accent-soft:#3d2d22; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+       line-height:1.7}
+  .wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}
+  header{margin-bottom:28px}
+  h1{font-size:2.2rem;margin:0 0 6px;letter-spacing:.02em}
+  h1 .puff{color:var(--accent)}
+  .tagline{color:var(--muted);margin:0}
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 8px}
+  #search{flex:1;min-width:220px;padding:10px 14px;border:1px solid var(--line);
+          border-radius:10px;background:var(--card);color:var(--ink);font-size:1rem}
+  #count{color:var(--muted);align-self:center;font-size:.92rem}
+  .card{display:block;background:var(--card);border:1px solid var(--line);
+        border-radius:14px;padding:20px 22px;margin:16px 0;text-decoration:none;color:inherit;
+        transition:border-color .15s, transform .15s}
+  .card:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .card h2{margin:0 0 6px;font-size:1.25rem;line-height:1.45}
+  .meta{color:var(--muted);font-size:.9rem;margin-bottom:8px}
+  .meta .author{color:var(--accent);font-weight:600}
+  .summary{margin:0;color:var(--ink)}
+  .tags{margin-top:10px}
+  .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);
+       border-radius:999px;padding:1px 10px;font-size:.82rem;margin-right:6px}
+  .empty{border:1px dashed var(--line);border-radius:14px;padding:36px 22px;
+         text-align:center;color:var(--muted);background:var(--card)}
+  footer{margin-top:44px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:16px}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span class="puff">Puff</span>Reads｜泡芙精讀</h1>
+    <p class="tagline">把 Threads 好文章整理成好讀的一頁。摘要與重點在這裡，原文永遠連回原作者。</p>
+  </header>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="搜尋標題、作者或摘要…" aria-label="搜尋文章">
+    <span id="count"></span>
+  </div>
+
+  <main id="list" aria-live="polite"></main>
+
+  <footer>
+    每篇文章皆標示原作者、出處連結與建頁日期；內容為摘要整理，著作權屬原作者。
+    頁面由 <a href="https://github.com/QingYunA/answer-me-with-html">answer-me-with-html</a> 產生。
+  </footer>
+</div>
+
+<script>
+const listEl = document.getElementById('list');
+const countEl = document.getElementById('count');
+const searchEl = document.getElementById('search');
+let articles = [];
+
+function esc(s){
+  return String(s ?? '').replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function render(){
+  const q = searchEl.value.trim().toLowerCase();
+  const shown = articles.filter(a =>
+    !q || [a.title, a.author, a.author_handle, a.summary, (a.tags||[]).join(' ')]
+      .join(' ').toLowerCase().includes(q));
+  countEl.textContent = articles.length ? `共 ${articles.length} 篇` : '';
+  if (!articles.length){
+    listEl.innerHTML = '<div class="empty">還沒有文章。<br>在聊天室貼上第一篇 Threads 連結，這裡就會出現第一張卡片。</div>';
+    return;
+  }
+  if (!shown.length){
+    listEl.innerHTML = '<div class="empty">沒有符合搜尋的文章。</div>';
+    return;
+  }
+  listEl.innerHTML = shown.map(a => `
+    <a class="card" href="${esc(a.path)}">
+      <h2>${esc(a.title)}</h2>
+      <div class="meta">
+        <span class="author">${esc(a.author)}${a.author_handle ? '（@' + esc(a.author_handle) + '）' : ''}</span>
+        ・原文 ${esc(a.original_date || '日期不詳')}
+        ・建頁 ${esc(a.created_date)}
+      </div>
+      <p class="summary">${esc(a.summary)}</p>
+      ${(a.tags && a.tags.length) ? '<div class="tags">' +
+        a.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('') + '</div>' : ''}
+    </a>`).join('');
+}
+
+fetch('data/articles.json', {cache:'no-cache'})
+  .then(r => r.json())
+  .then(data => {
+    articles = (data.articles || []).slice()
+      .sort((x,y) => String(y.created_date).localeCompare(String(x.created_date)));
+    render();
+  })
+  .catch(() => {
+    listEl.innerHTML = '<div class="empty">文章目錄載入失敗，請稍後重新整理。</div>';
+  });
+
+searchEl.addEventListener('input', render);
+</script>
+</body>
+</html>
