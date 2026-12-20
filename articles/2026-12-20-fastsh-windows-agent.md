@@ -19,7 +19,7 @@ file: fastsh-windows-agent
 ```
 
 ## 一句話結論
-fastsh 是一支獨立的 Rust `.exe`，讓 Agent 的命令送進一個常駐程式執行，省掉每次開新 Shell 的成本。速度數字來自作者自己的基準測試，尚無獨立驗證。
+fastsh 是一支獨立 Rust `.exe`。Agent 把命令送進這個常駐程式執行，省掉每次開新 Shell 的成本。速度數字來自作者自己的基準測試，尚無獨立驗證。
 
 ## 它解決什麼問題
 - Agent 每呼叫一次工具，Windows 就要新開一個 Shell 程序，啟動成本高。
