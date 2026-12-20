@@ -129,6 +129,24 @@
         "AI Agent"
       ],
       "path": "articles/2026-12-20-claude-code-playwright-tests.html"
+    },
+    {
+      "title": "fastsh：Windows 跑程式 Agent 快 176 倍？",
+      "author": "rain.snoopy",
+      "author_handle": "rain.snoopy",
+      "source_url": "https://www.threads.com/@rain.snoopy/post/DhJv1l-mp5b",
+      "original_date": "2026-12-19",
+      "created_date": "2026-12-20",
+      "summary": "上線兩週破 2,675 星的 MIT 開源工具 fastsh：一支 Rust .exe 常駐執行 Agent 命令，省掉 Windows 每次開 Shell 與 pipe 卡死的成本。宣稱微命令快 3,730 倍、真實負載 176 倍、費用省 48%，但都是作者自測，整體任務約快 1.7–2.9 倍，尚無獨立驗證。",
+      "tags": [
+        "Threads",
+        "fastsh",
+        "Claude Code",
+        "Windows",
+        "MCP",
+        "開源"
+      ],
+      "path": "articles/2026-12-20-fastsh-windows-agent.html"
     }
   ],
   "site": "PuffReads"
