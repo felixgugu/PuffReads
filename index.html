@@ -106,8 +106,10 @@ function render(){
 fetch('data/articles.json', {cache:'no-cache'})
   .then(r => r.json())
   .then(data => {
-    articles = (data.articles || []).slice()
-      .sort((x,y) => String(y.created_date).localeCompare(String(x.created_date)));
+    articles = (data.articles || [])
+      .map((a,i) => [a,i])
+      .sort((x,y) => String(y[0].created_date).localeCompare(String(x[0].created_date)) || y[1]-x[1])
+      .map(pair => pair[0]);
     render();
   })
   .catch(() => {
