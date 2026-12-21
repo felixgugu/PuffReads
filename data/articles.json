@@ -229,6 +229,23 @@
         "自動化"
       ],
       "path": "articles/2026-12-21-ai-nine-levels.html"
+    },
+    {
+      "title": "同樣的事講第二次，就寫成 Skill：給 AI 的 SOP",
+      "author": "玖森Josen",
+      "author_handle": "josen_jc99",
+      "source_url": "https://www.threads.com/@josen_jc99/post/DhNqU6ZGW8D",
+      "original_date": "2026-12-21",
+      "created_date": "2026-12-21",
+      "summary": "玖森Josen 用七張圖卡講 Skill：重複交辦的做法存成給 AI 的 SOP，三層架構是名稱與描述、內容描述（前置條件/步驟/產出/規則）、附件；四種建立方式（錄影、文字、上傳檔案、一句話），Claude/Codex 按 + 選 Record Skill，再用 PDCA 每次執行後檢討優化，讓經驗累積。",
+      "tags": [
+        "Skill",
+        "SOP",
+        "Claude",
+        "Codex",
+        "PDCA"
+      ],
+      "path": "articles/2026-12-21-skill-sop-for-ai.html"
     }
   ],
   "site": "PuffReads"
