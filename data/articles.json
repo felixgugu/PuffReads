@@ -197,6 +197,22 @@
         "滲透測試"
       ],
       "path": "articles/2026-12-20-hexstrike-ai-mcp.html"
+    },
+    {
+      "title": "AI 代理人做不好，看外殼、迴圈、流程圖三層",
+      "author": "何佳勳",
+      "author_handle": "chia.hsun301",
+      "source_url": "https://www.threads.com/@chia.hsun301/post/DhNNuwmgnU3",
+      "original_date": "2026-12-21",
+      "created_date": "2026-12-21",
+      "summary": "AI 代理人做不好，問題多半不在提示詞，在模型外三層：外殼 Harness 管能做什麼（地圖、工具、記憶、完成定義）、迴圈 Loop 管怎麼知道做對（看證據不聽自述）、流程圖 Graph 管換誰做（拆開、分開、同時、鎖住）。附症狀對照表與人簽核三級。",
+      "tags": [
+        "Threads",
+        "AI Agent",
+        "Harness",
+        "提示詞"
+      ],
+      "path": "articles/2026-12-21-harness-loop-graph.html"
     }
   ],
   "site": "PuffReads"
