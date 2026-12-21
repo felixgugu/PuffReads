@@ -213,6 +213,22 @@
         "提示詞"
       ],
       "path": "articles/2026-12-21-harness-loop-graph.html"
+    },
+    {
+      "title": "用 AI 的九個等級：Lv4 之後拚的是帶 AI 同事",
+      "author": "蘇彥翰",
+      "author_handle": "s76257625",
+      "source_url": "https://www.threads.com/@s76257625/post/DhMMou5mPi4",
+      "original_date": "2026-12-20",
+      "created_date": "2026-12-21",
+      "summary": "蘇彥翰把舊的六級框架擴到 Lv9：Lv1–Lv4（Chat、Prompt、Skill、AI Agent）正變成基本盤，新工具直接把人推到 Lv4；真正拉開差距的是 Lv5 例行公事、Lv6 授權自我運作、Lv7 AI 做 AI 驗、Lv8 自主進化、Lv9 AI Team 公司級協作。附作者留言補充的驗收、回滾、權限與資料分層實作點。",
+      "tags": [
+        "AI Agent",
+        "AI 同事",
+        "等級框架",
+        "自動化"
+      ],
+      "path": "articles/2026-12-21-ai-nine-levels.html"
     }
   ],
   "site": "PuffReads"
