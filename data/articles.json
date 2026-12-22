@@ -280,6 +280,22 @@
         "AI Agent"
       ],
       "path": "articles/2026-12-22-hyperframes-html-video.html"
+    },
+    {
+      "title": "「大膽許願」100 倍優化 prompt：先探索、給方案、不要直接改",
+      "author": "劉訊志",
+      "author_handle": "hsunchih_liu",
+      "source_url": "https://www.threads.com/@hsunchih_liu/post/DhQUSmAjxmF",
+      "original_date": "2026-12-22",
+      "created_date": "2026-12-22",
+      "summary": "劉訊志分享土豆姐 poteto 的 100 倍優化 prompt：不加資源、不犧牲效果與穩定性，從第一性原理重審架構、工具與流程，基於真實文件與數據先給「有依據＋收益評估＋最小驗證」的方案，不要直接改。本頁拆解四個設計、對照 skill/流水線把控方式，並收錄留言的「大膽許願教」與語音輸入組合。",
+      "tags": [
+        "Prompt",
+        "AI Agent",
+        "優化",
+        "第一性原理"
+      ],
+      "path": "articles/2026-12-22-100x-optimization-prompt.html"
     }
   ],
   "site": "PuffReads"
