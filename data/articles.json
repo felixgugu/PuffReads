@@ -262,6 +262,24 @@
         "PDCA"
       ],
       "path": "articles/2026-12-21-skill-sop-for-ai.html"
+    },
+    {
+      "title": "HyperFrames：寫 HTML 就能做產品影片，HeyGen 開源 11 萬星",
+      "author": "mrpotatotech",
+      "author_handle": "mrpotatotech",
+      "source_url": "https://www.threads.com/@mrpotatotech/post/DhPREh3jhjF",
+      "original_date": "2026-12-21",
+      "created_date": "2026-12-22",
+      "summary": "mrpotatotech 介紹 HeyGen 開源的 HyperFrames（Apache-2.0，2026-12-22 查證 111,708 星）：影片定義成 HTML，用 data attributes 標時間軌道、可 seek 動畫逐格擷取、FFmpeg 拼成 MP4，同輸入同輸出，改標題顏色就是改一行字重新 render。附四種用法、10 個 agent skills 與 Remotion 對照。",
+      "tags": [
+        "HyperFrames",
+        "HeyGen",
+        "HTML",
+        "影片生成",
+        "開源",
+        "AI Agent"
+      ],
+      "path": "articles/2026-12-22-hyperframes-html-video.html"
     }
   ],
   "site": "PuffReads"
