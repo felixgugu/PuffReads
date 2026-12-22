@@ -296,6 +296,24 @@
         "第一性原理"
       ],
       "path": "articles/2026-12-22-100x-optimization-prompt.html"
+    },
+    {
+      "title": "Orca：給每個 coding agent 一個 worktree，平行跑不踩檔案",
+      "author": "mrpotatotech",
+      "author_handle": "mrpotatotech",
+      "source_url": "https://www.threads.com/@mrpotatotech/post/DhPNrH3Di4B",
+      "original_date": "2026-12-21",
+      "created_date": "2026-12-23",
+      "summary": "mrpotatotech 介紹開源 agent IDE Orca（MIT，查證 204,799 星）：給每個 agent 一個獨立 git worktree，Claude Code、Codex 等 CLI agent 用你自己的訂閱平行工作互不踩檔案；在 Slack 或 GitHub 交代 bot，回來就是測好的 PR。平行跑的代價是訂閱用量跟著乘倍，要先算好。",
+      "tags": [
+        "Orca",
+        "AI Agent",
+        "Claude Code",
+        "Codex",
+        "git worktree",
+        "開源"
+      ],
+      "path": "articles/2026-12-23-orca-parallel-agents.html"
     }
   ],
   "site": "PuffReads"
