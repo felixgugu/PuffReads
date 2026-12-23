@@ -314,6 +314,23 @@
         "開源"
       ],
       "path": "articles/2026-12-23-orca-parallel-agents.html"
+    },
+    {
+      "title": "土豆姐省 token 七層清單：越 deterministic 越省",
+      "author": "DavidKo Learning Journey",
+      "author_handle": "Facebook・DavidKo Learning Journey",
+      "source_url": "https://www.facebook.com/DavidLearningJourney/posts/pfbid04wABzH2N6LGjDXwaXfeSDvf6kz6nVdj9AeE4UkyBsj2qqPwaQ6ai4BEipvqTZ3Kpl",
+      "original_date": "2026-12-22",
+      "created_date": "2026-12-23",
+      "summary": "Lauren Tan 的七層清單：Codebase 形狀、靜態分析、測試、形式化方法、Runtime、回饋迴路，前六層都不靠 AI 判斷，最後才是 rules 與 prompt。原則是每次糾正 agent 先問能不能變成可重跑的檢查。附好懂作法：列糾正清單、由便宜層一次做一條、一週三件事。",
+      "tags": [
+        "Facebook",
+        "AI Coding",
+        "軟體測試",
+        "靜態分析",
+        "Token成本"
+      ],
+      "path": "articles/2026-12-23-deterministic-seven-layers.html"
     }
   ],
   "site": "PuffReads"
