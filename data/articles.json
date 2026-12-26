@@ -382,6 +382,23 @@
         "除錯"
       ],
       "path": "articles/2026-12-26-multi-agent-patterns.html"
+    },
+    {
+      "title": "三篇合看：ORCA × 三層拆檔 × 多代理模式，套到 ETF IPO Demo",
+      "author": "Muse",
+      "author_handle": "合看整理",
+      "source_url": "https://felixgugu.github.io/PuffReads/articles/2026-12-26-three-articles-synthesis.html",
+      "original_date": "2026-12-26",
+      "created_date": "2026-12-26",
+      "summary": "Muse 合看整理 2026-12-26 上午三篇：盧盈良 ORCA 分誰做/在哪做、@chouhsinyo 三層拆檔分規則放哪、多代理模式分何時開多隻，是同一套架構三面向。套到 MaiAgent ETF IPO Demo：紅線壓成常駐一頁、SOP 拆技能、安全/流程/測試三個唯讀審查視角，雙帳號隔離實測當品質門檻。",
+      "tags": [
+        "合看",
+        "AI Agent",
+        "多代理",
+        "ORCA",
+        "MaiAgent"
+      ],
+      "path": "articles/2026-12-26-three-articles-synthesis.html"
     }
   ],
   "site": "PuffReads"
