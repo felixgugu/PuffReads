@@ -348,6 +348,23 @@
         "Claude Code"
       ],
       "path": "articles/2026-12-26-orca-multi-host-agents.html"
+    },
+    {
+      "title": "專案規則檔三層拆檔：主檔 30 行、SOP 進技能、審查進子代理",
+      "author": "Taiwan 🇹🇼 A Country",
+      "author_handle": "chouhsinyo",
+      "source_url": "https://www.threads.com/@chouhsinyo/post/DhW5p1ikdoh",
+      "original_date": "2026-12-24",
+      "created_date": "2026-12-26",
+      "summary": "規則檔寫到兩三百行後 AI 反而漏看紅線。解法三層拆檔：主檔只留 30 行內常駐紅線與測試指令、多步驟 SOP 拆 .claude/skills/ 按需載入、大量讀檔或唯讀審查移 .claude/agents/ 子代理。附 pr-check 技能與 code-reviewer 唯讀骨架，高風險技能加 disable-model-invocation: true 只准手動觸發。",
+      "tags": [
+        "Threads",
+        "Claude Code",
+        "規則檔",
+        "Skills",
+        "子代理"
+      ],
+      "path": "articles/2026-12-26-three-layer-rules-files.html"
     }
   ],
   "site": "PuffReads"
