@@ -331,6 +331,23 @@
         "Token成本"
       ],
       "path": "articles/2026-12-23-deterministic-seven-layers.html"
+    },
+    {
+      "title": "我為什麼選 ORCA：跨主機管理多個 AI agent 的實戰",
+      "author": "盧盈良",
+      "author_handle": "Facebook・疑難雜症的資訊秘密",
+      "source_url": "https://www.facebook.com/groups/370373691623694/permalink/1545056734155378/",
+      "original_date": "2026-12-20",
+      "created_date": "2026-12-26",
+      "summary": "盧盈良用 ORCA 同時管三台 Windows、兩台 Mac 的實戰：BOT 決定誰做且有記憶、專案決定在哪做；SSH 與 Orca Server 是兩個不同的 ORCA，同一台主機要固定一種連法。附核心工作機、按主機分類、直接在 main 作業、手機 QR 配對的個人設定。",
+      "tags": [
+        "Facebook",
+        "ORCA",
+        "AI Agent",
+        "多主機",
+        "Claude Code"
+      ],
+      "path": "articles/2026-12-26-orca-multi-host-agents.html"
     }
   ],
   "site": "PuffReads"
