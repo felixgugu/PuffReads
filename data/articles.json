@@ -365,6 +365,23 @@
         "子代理"
       ],
       "path": "articles/2026-12-26-three-layer-rules-files.html"
+    },
+    {
+      "title": "多代理協同 3 個有效模式：競爭假設、三視角審查、品質門檻",
+      "author": "Taiwan 🇹🇼 A Country",
+      "author_handle": "chouhsinyo",
+      "source_url": "https://www.threads.com/@chouhsinyo/post/DhX-EbslXNR",
+      "original_date": "2026-12-25",
+      "created_date": "2026-12-26",
+      "summary": "多代理亂平行寫程式只會燒三倍 token。官方實戰 3 模式：競爭假設除錯（3 隻各追根因互相推翻）、三視角平行審查（安全/效能/測試分工、主代理去重）、品質門檻 Hooks（TaskCompleted/TeammateIdle 失敗回 exit code 2 退回半成品）。附 2 段啟動指令與選型口訣：改同一支檔走單代理、只需結果走 Subagents、要辯論才開 Agent Teams。",
+      "tags": [
+        "Threads",
+        "Claude Code",
+        "多代理",
+        "Agent Teams",
+        "除錯"
+      ],
+      "path": "articles/2026-12-26-multi-agent-patterns.html"
     }
   ],
   "site": "PuffReads"
