@@ -399,6 +399,23 @@
         "MaiAgent"
       ],
       "path": "articles/2026-12-26-three-articles-synthesis.html"
+    },
+    {
+      "title": "別再教實習生每一步：交辦 AI 的 12 個工作習慣",
+      "author": "Tony Chen",
+      "author_handle": "iam.tonychen",
+      "source_url": "https://www.threads.com/@iam.tonychen/post/DhcG0sBE4tq",
+      "original_date": "2026-12-26",
+      "created_date": "2026-12-28",
+      "summary": "Tony Chen 整理 Claude Code 之父 12 個工作習慣：交辦交代目標、資料、授權、驗收四件事。五組：減少管理時間（專案管理、背景運轉、減少核准）、重新學交辦（證明完成、排程、交代成果放手找方法）、給正確背景（缺什麼資料、工作手冊）、驗收進流程（AI 初審人決策、可量測標準）、重新認識 AI（直接做出來、擴大交辦任務）。附可直接加的交辦段落。",
+      "tags": [
+        "Threads",
+        "Claude Code",
+        "交辦",
+        "工作習慣",
+        "驗收"
+      ],
+      "path": "articles/2026-12-28-delegate-to-ai-12-habits.html"
     }
   ],
   "site": "PuffReads"
