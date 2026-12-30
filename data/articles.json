@@ -416,6 +416,22 @@
         "驗收"
       ],
       "path": "articles/2026-12-28-delegate-to-ai-12-habits.html"
+    },
+    {
+      "title": "15 個天天碰到的 UI/UX 名詞：一張圖看懂一個",
+      "author": "呂",
+      "author_handle": "yrrah9_",
+      "source_url": "https://www.threads.com/@yrrah9_/post/DhkcghYCbQH",
+      "original_date": "2026-12-30",
+      "created_date": "2026-12-30",
+      "summary": "呂（@yrrah9_）17 張圖卡整理 15 個 UI/UX 名詞：麵包屑、漢堡選單、工具提示、無限滾動、費茨定律、觸控目標、接近原則、進度條、吐司提示、下拉更新、緩動、復原、自動儲存、肯伯恩斯效果、暗黑模式。每個附沒有它 vs 有它的差別與實際例子，知道名字就能跟 AI 精準溝通介面需求。",
+      "tags": [
+        "Threads",
+        "UI/UX",
+        "網站設計",
+        "名詞"
+      ],
+      "path": "articles/2026-12-30-15-uiux-terms.html"
     }
   ],
   "site": "PuffReads"
